@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>কাশিপুর মোহাম্মদিয়া ফাজিল (ডিগ্রী) মাদ্রাসা</title>
+    <link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'SolaimanLipi', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8f0;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            text-align: center;
+            padding: 20px;
+            background-color: #228B22;
+            color: white;
+        }
+        h1 { margin: 0; font-size: 1.5em; }
+        h2 { margin: 5px 0 0 0; font-size: 1em; font-weight: normal; }
+        /* Button style */
+        .btn-group {
+            margin: 0;
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: center;
+            gap: 4px;
+            overflow-x: auto;
+        }
+        .btn {
+            position: relative;
+            overflow: hidden;
+            background: #228B22;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.9em;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            min-width: 90px;
+            transition: transform 0.3s, background 0.3s;
+        }
+        .btn:hover { transform: scale(1.05); background: #32CD32; }
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -75%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(120deg, rgba(255,255,255,0.2), rgba(255,255,255,0.6), rgba(255,255,255,0.2));
+            transform: skewX(-25deg);
+        }
+        .btn:hover::after { animation: shine 0.8s forwards; }
+        @keyframes shine { 0% { left: -75%; } 100% { left: 125%; } }
+        nav { background-color: #fff; padding: 10px; }
+        nav ul { display: flex; gap: 2px; flex-wrap: nowrap; margin: 0; padding: 0; list-style: none; justify-content: center; }
+        nav li { position: relative; list-style: none; }
+        nav ul ul {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #228B22;
+            display: none;
+            min-width: 120px;
+            flex-direction: column;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 1;
+        }
+        nav li:hover > ul { display: flex; }
+        nav ul ul li { width: 100%; }
+        nav ul ul a { display: block; padding: 8px 15px; color: white; }
+        nav ul ul a:hover { background: #32CD32; }
+        /* Welcome scroll */
+        .welcome-scroll {
+            background-color: #228B22;
+            padding: 8px;
+            text-align: center;
+            overflow: hidden;
+            white-space: nowrap;
+            font-size: 1.2em;
+            color: #fff;
+            position: relative;
+        }
+        .welcome-scroll span {
+            display: inline-block;
+            padding-left: 100%;
+            animation: scroll-left 15s linear infinite;
+        }
+        @keyframes scroll-left { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+        /* Slider */
+        .slider-container, .highlight-container { position: relative; max-width: 90%; height: auto; margin: 20px auto; overflow: hidden; border-radius: 8px; border: 2px solid #228B22; background-color: #e6f0e6; }
+        .slider, .highlight-slider { position: relative; width: 100%; }
+        .slider img, .highlight-slider img { width: 100%; height: auto; object-fit: cover; opacity: 0; position: absolute; top: 0; left: 0; transition: opacity 0.5s ease-in-out; }
+        .slider img.active, .highlight-slider img.active { opacity: 1; position: relative; }
+        .slider-dots, .highlight-dots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
+        .slider-dot, .highlight-dot { width: 10px; height: 10px; border-radius: 50%; background-color: #bbb; cursor: pointer; transition: background-color 0.3s; }
+        .slider-dot.active, .highlight-dot.active { background-color: #228B22; }
+        .highlight-caption { max-width: 90%; margin: 10px auto 0; background-color: #f9f9f9; padding: 4px 8px; border-top: 2px solid #228B22; text-align: center; font-size: 0.9em; }
+        /* Principal */
+        .principal-section { padding: 20px; text-align: center; background-color: #fff; max-width: 90%; margin: 20px auto; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .principal-photo { width: 150px; height: 150px; border-radius: 50%; border: 3px solid #228B22; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; background-color: #ddd; }
+        .principal-message { max-width: 90%; margin: 0 auto; background-color: #f9f9f9; padding: 15px; border-left: 4px solid #228B22; text-align: justify; }
+        /* Footer */
+        footer { background-color: #228B22; color: white; text-align: center; padding: 20px; margin-top: 20px; }
+        .social-links { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-bottom: 10px; }
+        .social-links a { color: white; text-decoration: none; font-size: 1em; display: flex; align-items: center; gap: 5px; transition: color 0.3s; }
+        .social-links a:hover { color: #32CD32; }
+        .developer-credit { font-size: 0.8em; margin-top: 10px; opacity: 0.8; }
+        .developer-link { text-decoration: none; color: white; transition: color 0.3s, transform 0.3s; }
+        .developer-link:hover { color: #32CD32; transform: scale(1.05); }
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 1.2em; }
+            .principal-photo { width: 120px; height: 120px; }
+            .btn { font-size: 0.85em; padding: 8px 10px; min-width: 80px; }
+            .slider-container, .highlight-container { max-width: 95%; }
+            .highlight-caption, .principal-message { max-width: 95%; }
+        }
+        /* Offline message styling */
+        #offlineMessage {
+            font-family: 'SolaimanLipi', sans-serif !important;
+            background-color: #228B22; /* Match website theme */
+            color: #fff;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-size: 18px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>কাশিপুর মোহাম্মদিয়া ফাজিল (ডিগ্রী) মাদ্রাসা</h1>
+        <h2>একটি যুগোপযোগী দ্বীনি শিক্ষা প্রতিষ্ঠান</h2>
+    </header>
+    <nav>
+        <ul class="btn-group">
+            <li><a href="#" class="btn">শ্রেণি</a>
+                <ul>
+                    <li><a href="#" class="btn">ইবতেদায়ী</a></li>
+                    <li><a href="#" class="btn">দাখিল</a></li>
+                    <li><a href="#" class="btn">আলিম</a></li>
+                    <li><a href="#" class="btn">ফাজিল</a></li>
+                </ul>
+            </li>
+            <li><a href="#" class="btn">ফলাফল</a></li>
+            <li><a href="#" class="btn">প্রতিষ্ঠান</a>
+                <ul>
+                    <li><a href="#" class="btn">ইতিহাস</a></li>
+                    <li><a href="#" class="btn">শিক্ষক পরিচিতি</a></li>
+                    <li><a href="#" class="btn">ম্যানেজিং কমিটি</a></li>
+                </ul>
+            </li>
+            <li><a href="#" class="btn">যোগাযোগ</a></li>
+        </ul>
+    </nav>
+    <div class="welcome-scroll">
+        <span id="scroll-text">লোড হচ্ছে...</span>
+    </div>
+    <section id="photo-slider">
+        <div class="slider-container">
+            <div class="slider">
+                <a href="#"><img src="https://scontent.fdac3-2.fna.fbcdn.net/v/t39.30808-6/520406439_4136972099892370_3639050275643149874_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGV-VmmwpWsEhjbdHHGl3AbQxjDMZVel8lDGMMxlV6XyXdEILoJJJgoI0KDrsNYgnhpNgcs4M_JgTWXYGCxTSE_&_nc_ohc=kR_uMZL8PDcQ7kNvwFBLL8I&_nc_oc=AdmAaXN12Ld9xFgkVt1stRX4uxUEprOqJdvC-ygFmvxrtSs14b_pNl5dWVknX0bRPpGBextbOxRE0njcSHTTZgws&_nc_zt=23&_nc_ht=scontent.fdac3-2.fna&_nc_gid=rLBwKgO7JY4VBx4JBT8QBg&oh=00_AfbslGFqQjLY8EGUNrId1vs30dYn6Jp1_lwu-9FqF1NpSw&oe=68D02102" alt="Slide 1" class="active"></a>
+                <a href="#"><img src="https://scontent.fdac3-2.fna.fbcdn.net/v/t39.30808-6/520406439_4136972099892370_3639050275643149874_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGV-VmmwpWsEhjbdHHGl3AbQxjDMZVel8lDGMMxlV6XyXdEILoJJJgoI0KDrsNYgnhpNgcs4M_JgTWXYGCxTSE_&_nc_ohc=kR_uMZL8PDcQ7kNvwFBLL8I&_nc_oc=AdmAaXN12Ld9xFgkVt1stRX4uxUEprOqJdvC-ygFmvxrtSs14b_pNl5dWVknX0bRPpGBextbOxRE0njcSHTTZgws&_nc_zt=23&_nc_ht=scontent.fdac3-2.fna&_nc_gid=rLBwKgO7JY4VBx4JBT8QBg&oh=00_AfbslGFqQjLY8EGUNrId1vs30dYn6Jp1_lwu-9FqF1NpSw&oe=68D02102" alt="Slide 2"></a>
+                <div class="slider-dots">
+                    <span class="slider-dot active"></span>
+                    <span class="slider-dot"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="principal-section">
+        <h3 style="color: #228B22; margin-bottom: 15px;">অধ্যক্ষ মহোদয়ের বাণী</h3>
+        <div class="principal-photo">অধ্যক্ষের ছবি</div>
+        <div class="principal-message">
+            <p>আসসালামু আলাইকুম। কাশিপুর মোহাম্মদিয়া ফাজিল মাদ্রাসায় স্বাগতম। আমরা যুগোপযোগী দ্বীনি শিক্ষা প্রদানের প্রতিশ্রুতিবদ্ধ।</p>
+        </div>
+    </section>
+    <section id="highlight-slider">
+        <h3 style="color: #228B22; margin: 20px 0 15px; text-align: center;">শিক্ষক ও ছাত্রদের হাইলাইট</h3>
+        <div class="highlight-container">
+            <div class="highlight-slider">
+                <a href="#"><img src="https://scontent.fdac3-2.fna.fbcdn.net/v/t39.30808-6/520406439_4136972099892370_3639050275643149874_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGV-VmmwpWsEhjbdHHGl3AbQxjDMZVel8lDGMMxlV6XyXdEILoJJJgoI0KDrsNYgnhpNgcs4M_JgTWXYGCxTSE_&_nc_ohc=kR_uMZL8PDcQ7kNvwFBLL8I&_nc_oc=AdmAaXN12Ld9xFgkVt1stRX4uxUEprOqJdvC-ygFmvxrtSs14b_pNl5dWVknX0bRPpGBextbOxRE0njcSHTTZgws&_nc_zt=23&_nc_ht=scontent.fdac3-2.fna&_nc_gid=rLBwKgO7JY4VBx4JBT8QBg&oh=00_AfbslGFqQjLY8EGUNrId1vs30dYn6Jp1_lwu-9FqF1NpSw&oe=68D02102" alt="Highlight 1" class="active"></a>
+                <a href="#"><img src="https://scontent.fdac3-2.fna.fbcdn.net/v/t39.30808-6/520406439_4136972099892370_3639050275643149874_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGV-VmmwpWsEhjbdHHGl3AbQxjDMZVel8lDGMMxlV6XyXdEILoJJJgoI0KDrsNYgnhpNgcs4M_JgTWXYGCxTSE_&_nc_ohc=kR_uMZL8PDcQ7kNvwFBLL8I&_nc_oc=AdmAaXN12Ld9xFgkVt1stRX4uxUEprOqJdvC-ygFmvxrtSs14b_pNl5dWVknX0bRPpGBextbOxRE0njcSHTTZgws&_nc_zt=23&_nc_ht=scontent.fdac3-2.fna&_nc_gid=rLBwKgO7JY4VBx4JBT8QBg&oh=00_AfbslGFqQjLY8EGUNrId1vs30dYn6Jp1_lwu-9FqF1NpSw&oe=68D02102" alt="Highlight 2"></a>
+            </div>
+            <div class="highlight-dots">
+                <span class="highlight-dot active"></span>
+                <span class="highlight-dot"></span>
+            </div>
+            <div class="highlight-caption">
+                <p>মোহাম্মদ আলী - দাখিল পরীক্ষায় প্রথম স্থান অধিকার</p>
+            </div>
+            <div class="highlight-caption" style="display: none;">
+                <p>আলহাজ মাওলানা আব্দুল হক - শ্রেষ্ঠ শিক্ষক পুরস্কার ২০২৫</p>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="social-links">
+            <a href="https://www.facebook.com" target="_blank"><img src="https://img.icons8.com/ios-filled/24/ffffff/facebook-new.png"> ফেসবুক পেজ</a>
+            <a href="https://www.facebook.com/groups" target="_blank"><img src="https://img.icons8.com/ios-filled/24/ffffff/facebook.png"> ফেসবুক গ্রুপ</a>
+            <a href="https://www.youtube.com" target="_blank"><img src="https://img.icons8.com/ios-filled/24/ffffff/youtube-play.png"> ইউটিউব চ্যানেল</a>
+            <a href="https://wa.me/1234567890" target="_blank"><img src="https://img.icons8.com/ios-filled/24/ffffff/whatsapp.png"> হোয়াটসঅ্যাপ</a>
+        </div>
+        <div class="developer-credit">
+            Developed by <a href="https://abubokarbd.github.io/kankirhat/deve.html" target="_blank" class="developer-link">আবুবকর ছিদ্দিক</a>
+        </div>
+    </footer>
+    <script>
+        // Photo slider
+        function initPhotoSlider() {
+            const slider = document.querySelector('.slider');
+            const images = slider.querySelectorAll('img');
+            const dots = slider.querySelectorAll('.slider-dot');
+            let currentIndex = 0;
+            function showSlide(index) {
+                images.forEach((img,i)=>img.classList.toggle('active',i===index));
+                dots.forEach((dot,i)=>dot.classList.toggle('active',i===index));
+            }
+            dots.forEach((dot,i)=>dot.addEventListener('click',()=>{currentIndex=i; showSlide(currentIndex);} ));
+            setInterval(()=>{currentIndex=(currentIndex+1)%images.length; showSlide(currentIndex);},3000);
+        }
+        // Highlight slider
+        function initHighlightSlider() {
+            const slider = document.querySelector('.highlight-slider');
+            const images = slider.querySelectorAll('img');
+            const dots = document.querySelectorAll('.highlight-dot');
+            const captions = document.querySelectorAll('.highlight-caption');
+            let currentIndex = 0;
+            function showSlide(index){
+                images.forEach((img,i)=>img.classList.toggle('active',i===index));
+                dots.forEach((dot,i)=>dot.classList.toggle('active',i===index));
+                captions.forEach((caption,i)=>caption.style.display = i===index?'block':'none');
+            }
+            dots.forEach((dot,i)=>dot.addEventListener('click',()=>{currentIndex=i; showSlide(currentIndex);} ));
+            setInterval(()=>{currentIndex=(currentIndex+1)%images.length; showSlide(currentIndex);},3000);
+        }
+        initPhotoSlider();
+        initHighlightSlider();
+        // Scroll text from Google Spreadsheet (C13)
+        async function loadScrollText() {
+            try {
+                const url = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTjqYY6zaQ3UuVmQeEG1GtzddEUgEq-kJq4M3ezkYzsssKH5A9kUxWopdHi33RpqqyeYKl3aUwnggLa/pub?output=csv';
+                const response = await fetch(url);
+                const csvText = await response.text();
+                const rows = csvText.split('\n');
+                const c13Row = rows[12]; // 0-based index
+                const cells = c13Row.split(',');
+                const c13Value = cells[2]; // C column index 2
+                document.getElementById('scroll-text').textContent = c13Value;
+            } catch (error) {
+                console.error('Error loading scroll text:', error);
+                document.getElementById('scroll-text').textContent = 'স্ক্রল লোড করতে সমস্যা হয়েছে।';
+            }
+        }
+        loadScrollText();
+    </script>
+    <script src="https://abubokarbd.github.io/rco/popup.js"></script>
+</body>
+</html>
