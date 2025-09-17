@@ -26,10 +26,9 @@
         .btn-group {
             margin: 0;
             display: flex;
-            flex-wrap: nowrap;
+            flex-wrap: wrap; /* Allow buttons to wrap */
             justify-content: center;
             gap: 4px;
-            overflow-x: auto;
         }
         .btn {
             position: relative;
@@ -61,7 +60,15 @@
         .btn:hover::after { animation: shine 0.8s forwards; }
         @keyframes shine { 0% { left: -75%; } 100% { left: 125%; } }
         nav { background-color: #fff; padding: 10px; }
-        nav ul { display: flex; gap: 2px; flex-wrap: nowrap; margin: 0; padding: 0; list-style: none; justify-content: center; }
+        nav ul { 
+            display: flex; 
+            flex-wrap: wrap; /* Allow menu items to wrap */
+            gap: 4px; 
+            margin: 0; 
+            padding: 0; 
+            list-style: none; 
+            justify-content: center; 
+        }
         nav li { position: relative; list-style: none; }
         nav ul ul {
             position: absolute;
@@ -77,7 +84,12 @@
         }
         nav li:hover > ul { display: flex; }
         nav ul ul li { width: 100%; }
-        nav ul ul a { display: block; padding: 8px 15px; color: white; }
+        nav ul ul a { 
+            display: block; 
+            padding: 8px 15px; 
+            color: white; 
+            font-size: 0.85em; /* Slightly smaller font for dropdown */
+        }
         nav ul ul a:hover { background: #32CD32; }
         /* Welcome scroll */
         .welcome-scroll {
@@ -108,6 +120,7 @@
         /* Principal */
         .principal-section { padding: 20px; text-align: center; background-color: #fff; max-width: 90%; margin: 20px auto; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
         .principal-photo { width: 150px; height: 150px; border-radius: 50%; border: 3px solid #228B22; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; background-color: #ddd; }
+        .principal-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
         .principal-message { max-width: 90%; margin: 0 auto; background-color: #f9f9f9; padding: 15px; border-left: 4px solid #228B22; text-align: justify; }
         /* Footer */
         footer { background-color: #228B22; color: white; text-align: center; padding: 20px; margin-top: 20px; }
@@ -121,14 +134,20 @@
         @media (max-width: 768px) {
             h1 { font-size: 1.2em; }
             .principal-photo { width: 120px; height: 120px; }
-            .btn { font-size: 0.85em; padding: 8px 10px; min-width: 80px; }
+            .btn { 
+                font-size: 0.75em; /* Smaller font size for mobile */
+                padding: 5px 8px; /* Smaller padding for mobile */
+                min-width: 60px; /* Smaller min-width for mobile */
+            }
             .slider-container, .highlight-container { max-width: 95%; }
             .highlight-caption, .principal-message { max-width: 95%; }
+            nav ul { gap: 4px; } /* Better spacing for mobile */
+            nav ul ul { min-width: 100px; } /* Smaller dropdown width for mobile */
         }
         /* Offline message styling */
         #offlineMessage {
             font-family: 'SolaimanLipi', sans-serif !important;
-            background-color: #228B22; /* Match website theme */
+            background-color: #228B22;
             color: #fff;
             padding: 15px 25px;
             border-radius: 8px;
@@ -150,33 +169,28 @@
     </header>
     <nav>
         <ul class="btn-group">
-            <li><a href="#" class="btn">শ্রেণি</a>
+            <li>
+                <a href="#" class="btn"> শ্রেণি </a>  </li>
+               <li> <a href="#" class="btn"> ফলাফল </a> </li>
+               <li> <a href="#" class="btn"> প্রতিষ্ঠান </a>
                 <ul>
-                    <li><a href="#" class="btn">ইবতেদায়ী</a></li>
-                    <li><a href="#" class="btn">দাখিল</a></li>
-                    <li><a href="#" class="btn">আলিম</a></li>
-                    <li><a href="#" class="btn">ফাজিল</a></li>
+                    <li><a href="#" class="btn"> ইতিহাস </a></li>
+                    <li><a href="#" class="btn"> শিক্ষকণ্ডলী </a></li>
+                    <li><a href="#" class="btn"> পরিচালনা পর্ষদ </a></li>
                 </ul>
             </li>
-            <li><a href="#" class="btn">ফলাফল</a></li>
-            <li><a href="#" class="btn">প্রতিষ্ঠান</a>
-                <ul>
-                    <li><a href="#" class="btn">ইতিহাস</a></li>
-                    <li><a href="#" class="btn">শিক্ষক পরিচিতি</a></li>
-                    <li><a href="#" class="btn">ম্যানেজিং কমিটি</a></li>
-                </ul>
-            </li>
-            <li><a href="#" class="btn">যোগাযোগ</a></li>
+            <li> <a href="#" class="btn"> যোগাযোগ </a>  </li>
+           
         </ul>
     </nav>
     <div class="welcome-scroll">
-        <span id="scroll-text">লোড হচ্ছে...</span>
+      <a href="https://www.w3schools.com">  <span id="scroll-text">লোড হচ্ছে...</span>  </a>
     </div>
     <section id="photo-slider">
         <div class="slider-container">
             <div class="slider">
-                <a href="#"><img src="https://scontent.fdac3-2.fna.fbcdn.net/v/t39.30808-6/520406439_4136972099892370_3639050275643149874_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGV-VmmwpWsEhjbdHHGl3AbQxjDMZVel8lDGMMxlV6XyXdEILoJJJgoI0KDrsNYgnhpNgcs4M_JgTWXYGCxTSE_&_nc_ohc=kR_uMZL8PDcQ7kNvwFBLL8I&_nc_oc=AdmAaXN12Ld9xFgkVt1stRX4uxUEprOqJdvC-ygFmvxrtSs14b_pNl5dWVknX0bRPpGBextbOxRE0njcSHTTZgws&_nc_zt=23&_nc_ht=scontent.fdac3-2.fna&_nc_gid=rLBwKgO7JY4VBx4JBT8QBg&oh=00_AfbslGFqQjLY8EGUNrId1vs30dYn6Jp1_lwu-9FqF1NpSw&oe=68D02102" alt="Slide 1" class="active"></a>
-                <a href="#"><img src="https://scontent.fdac3-2.fna.fbcdn.net/v/t39.30808-6/520406439_4136972099892370_3639050275643149874_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGV-VmmwpWsEhjbdHHGl3AbQxjDMZVel8lDGMMxlV6XyXdEILoJJJgoI0KDrsNYgnhpNgcs4M_JgTWXYGCxTSE_&_nc_ohc=kR_uMZL8PDcQ7kNvwFBLL8I&_nc_oc=AdmAaXN12Ld9xFgkVt1stRX4uxUEprOqJdvC-ygFmvxrtSs14b_pNl5dWVknX0bRPpGBextbOxRE0njcSHTTZgws&_nc_zt=23&_nc_ht=scontent.fdac3-2.fna&_nc_gid=rLBwKgO7JY4VBx4JBT8QBg&oh=00_AfbslGFqQjLY8EGUNrId1vs30dYn6Jp1_lwu-9FqF1NpSw&oe=68D02102" alt="Slide 2"></a>
+                <a href="#"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhQ_t-tRbpNHzU92kELgxje60oTPbxU86jAzrjNNSLL1xMBYJLOyTONENCFmGfKAsb3AhCsjA5FcuuTbmX2h2Zk0XC8NARwLfku5vPHmzhByh0zqCvrb648lx7tQ-jSdOtTlMgXhQzCkQs_tAQj9PFsZwyQ6RLALSuenpu3jJWlXZcfSZ6cyKU2Qo3t78g/w400-h180/group%20pic.jpg" alt="Slide 1" class="active"></a>
+                <a href="#"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgDXJeMFXCSQb8ACwC9QdiNGnUn9pEJjRKS7-RsMp40anY3kpydazQSOsDajPmTaB4_omFhrPK4ngksPI6ZXGJzJAtsLD8b6lMMoyUmuTackABAIZt7r-coreeXS9TiQqBRCbXI72jOpYtrM4bcDSCn6yt5EjLDeoB_QVlO_Q0hmc-g4RJpEZg4iW4D4zA/w400-h180/student.jpg" alt="Slide 2"></a>
                 <div class="slider-dots">
                     <span class="slider-dot active"></span>
                     <span class="slider-dot"></span>
@@ -186,27 +200,29 @@
     </section>
     <section class="principal-section">
         <h3 style="color: #228B22; margin-bottom: 15px;">অধ্যক্ষ মহোদয়ের বাণী</h3>
-        <div class="principal-photo">অধ্যক্ষের ছবি</div>
+        <div class="principal-photo">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiP2g3uwwzDOeB0pccgNbGf41-F5NaptQ5BsZ7_xt_wD84DBgHpfdZxuiym8xR0QgMfvSXsTKfRdHZ92nBxw-4i-HnF5xH0Sm0gV7V8pIigED2K51r1z0G6kdxTCFyPSZtQI5T6CuYEuh0VZoqGmoFNHJxPSkkF6uPR-VmyK2gV2mTvzLKqjYZI5DwwusY/w393-h400/principle-fotor-enhance-20250917191431%20(1).jpg" alt="অধ্যক্ষ মহোদয়ের ছবি">
+        </div>
         <div class="principal-message">
-            <p>আসসালামু আলাইকুম। কাশিপুর মোহাম্মদিয়া ফাজিল মাদ্রাসায় স্বাগতম। আমরা যুগোপযোগী দ্বীনি শিক্ষা প্রদানের প্রতিশ্রুতিবদ্ধ।</p>
+            <p>ফাজিল মাদ্রাসা আধুনিক শিক্ষার পাশাপাশি ইসলামী জ্ঞানার্জনের শ্রেষ্ঠ স্থান। এখানে ছাত্ররা কুরআন-হাদীস, আরবি, বাংলা ও ইংরেজি শিখে আদর্শ নাগরিক হিসেবে গড়ে ওঠে। আমরা নৈতিকতা, শৃঙ্খলা ও সৎ চরিত্র গঠনে বিশেষ গুরুত্ব দিই। সবাইকে দোয়া ও সহযোগিতার আহ্বান জানাই। – অধ্যক্ষ</p>
         </div>
     </section>
     <section id="highlight-slider">
         <h3 style="color: #228B22; margin: 20px 0 15px; text-align: center;">শিক্ষক ও ছাত্রদের হাইলাইট</h3>
         <div class="highlight-container">
             <div class="highlight-slider">
-                <a href="#"><img src="https://scontent.fdac3-2.fna.fbcdn.net/v/t39.30808-6/520406439_4136972099892370_3639050275643149874_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGV-VmmwpWsEhjbdHHGl3AbQxjDMZVel8lDGMMxlV6XyXdEILoJJJgoI0KDrsNYgnhpNgcs4M_JgTWXYGCxTSE_&_nc_ohc=kR_uMZL8PDcQ7kNvwFBLL8I&_nc_oc=AdmAaXN12Ld9xFgkVt1stRX4uxUEprOqJdvC-ygFmvxrtSs14b_pNl5dWVknX0bRPpGBextbOxRE0njcSHTTZgws&_nc_zt=23&_nc_ht=scontent.fdac3-2.fna&_nc_gid=rLBwKgO7JY4VBx4JBT8QBg&oh=00_AfbslGFqQjLY8EGUNrId1vs30dYn6Jp1_lwu-9FqF1NpSw&oe=68D02102" alt="Highlight 1" class="active"></a>
-                <a href="#"><img src="https://scontent.fdac3-2.fna.fbcdn.net/v/t39.30808-6/520406439_4136972099892370_3639050275643149874_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGV-VmmwpWsEhjbdHHGl3AbQxjDMZVel8lDGMMxlV6XyXdEILoJJJgoI0KDrsNYgnhpNgcs4M_JgTWXYGCxTSE_&_nc_ohc=kR_uMZL8PDcQ7kNvwFBLL8I&_nc_oc=AdmAaXN12Ld9xFgkVt1stRX4uxUEprOqJdvC-ygFmvxrtSs14b_pNl5dWVknX0bRPpGBextbOxRE0njcSHTTZgws&_nc_zt=23&_nc_ht=scontent.fdac3-2.fna&_nc_gid=rLBwKgO7JY4VBx4JBT8QBg&oh=00_AfbslGFqQjLY8EGUNrId1vs30dYn6Jp1_lwu-9FqF1NpSw&oe=68D02102" alt="Highlight 2"></a>
+                <a href="#"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgDXJeMFXCSQb8ACwC9QdiNGnUn9pEJjRKS7-RsMp40anY3kpydazQSOsDajPmTaB4_omFhrPK4ngksPI6ZXGJzJAtsLD8b6lMMoyUmuTackABAIZt7r-coreeXS9TiQqBRCbXI72jOpYtrM4bcDSCn6yt5EjLDeoB_QVlO_Q0hmc-g4RJpEZg4iW4D4zA/w400-h180/student.jpg" alt="Highlight 1" class="active"></a>
+                <a href="#"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg73OtkX4Ajz78dqZNBHC63j9u_baGqOMFpcyfxaSpJSsDI6nlwWmocs0fvVfQtZ6xVkKKZOpsewDLtJPYrI0T73a4T0IU8NkOHkBmy9s-IxkZ5n8c0pP6yZlGseCvjDwaL1lgc-lwZwWynPmUhvOUhrciK78ztr6Sxu8UwZfSpkiRlZgwFWyaIqP3vh88/w400-h180/pt.jpg" alt="Highlight 2"></a>
             </div>
             <div class="highlight-dots">
                 <span class="highlight-dot active"></span>
                 <span class="highlight-dot"></span>
             </div>
             <div class="highlight-caption">
-                <p>মোহাম্মদ আলী - দাখিল পরীক্ষায় প্রথম স্থান অধিকার</p>
+                <p>দাখিল কৃতি শিক্ষার্থী সংবর্ধণা ২০২৫</p>
             </div>
             <div class="highlight-caption" style="display: none;">
-                <p>আলহাজ মাওলানা আব্দুল হক - শ্রেষ্ঠ শিক্ষক পুরস্কার ২০২৫</p>
+                <p>শিক্ষার্থীদের সকালের সমাবেশ</p>
             </div>
         </div>
     </section>
